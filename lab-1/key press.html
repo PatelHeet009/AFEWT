@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Character Checker</title>
+</head>
+<body>
+
+  <h3>Press any key in the box below:</h3>
+  
+  <!-- Input box restricted to 1 character -->
+  <input type="text" id="charInput" maxlength="1" oninput="checkCharacter()">
+  
+  <!-- Area to display the result -->
+  <p id="result"></p>
+
+  <script>
+    function checkCharacter() {
+      // Get the character entered by the user
+      let ch = document.getElementById("charInput").value;
+      let output = "";
+
+      // Check if input is empty
+      if (ch === "") {
+        output = "";
+      } 
+      // Check if it is an Alphabet (A-Z or a-z)
+      else if ((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z')) {
+        output = "It is an Alphabet.";
+      } 
+      // Check if it is a Number (0-9)
+      else if (ch >= '0' && ch <= '9') {
+        output = "It is a Number.";
+      } 
+      // Otherwise, it is a Symbol
+      else {
+        output = "It is a Symbol.";
+      }
+
+      // Show the result on the screen
+      document.getElementById("result").innerHTML = output;
+    }
+  </script>
+
+</body>
+</html>

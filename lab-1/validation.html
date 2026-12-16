@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+</head>
+<body>
+
+    <h2>Student Registration Form</h2>
+
+    <form onsubmit="return validateForm()">
+        Username: <br>
+        <input type="text" id="username"><br><br>
+
+        Password: <br>
+        <input type="password" id="password"><br><br>
+
+        Repeat Password: <br>
+        <input type="password" id="repassword"><br><br>
+
+        Date of Birth: <br>
+        <input type="date" id="dob"><br><br>
+
+        Enrollment No (11 digits): <br>
+        <input type="text" id="enrollment"><br><br>
+
+        Email: <br>
+        <input type="text" id="email"><br><br>
+
+        <input type="submit" value="Register">
+    </form>
+
+    <script>
+        function validateForm() {
+            // Get values from input fields
+            let user = document.getElementById("username").value;
+            let pass = document.getElementById("password").value;
+            let repass = document.getElementById("repassword").value;
+            let dob = document.getElementById("dob").value;
+            let enroll = document.getElementById("enrollment").value;
+            let email = document.getElementById("email").value;
+
+            // a. Username: minimum 8 characters
+            if (user.length < 8) {
+                alert("Username must be at least 8 characters long.");
+                return false;
+            }
+
+            // b. Password: 8-12 chars, at least 1 digit, at least 1 special char
+            let passPattern = /^(?=.*[0-9])(?=.*[!@#$%^&*])[a-zA-Z0-9!@#$%^&*]{8,12}$/;
+            if (!passPattern.test(pass)) {
+                alert("Password must be 8-12 characters with at least 1 digit and 1 special character (!@#$%^&*).");
+                return false;
+            }
+
+            // c. Password and Repeat Password must match
+            if (pass !== repass) {
+                alert("Passwords do not match.");
+                return false;
+            }
+
+            // d. Age must be greater than 18 (calculated from DOB)
+            if (dob === "") {
+                alert("Please select your Date of Birth.");
+                return false;
+            }
+            let birthDate = new Date(dob);
+            let today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            let monthDiff = today.getMonth() - birthDate.getMonth();
+            
+            // Adjust age if birthday hasn't occurred yet this year
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            if (age <= 18) {
+                alert("Age must be greater than 18.");
+                return false;
+            }
+
+            // e. Enrollment must be exactly 11 digits
+            let enrollPattern = /^[0-9]{11}$/;
+            if (!enrollPattern.test(enroll)) {
+                alert("Enrollment number must be exactly 11 digits.");
+                return false;
+            }
+
+            // f. Email validation
+            let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                alert("Please enter a valid email address.");
+                return false;
+            }
+
+            alert("Form submitted successfully!");
+            return true;
+        }
+    </script>
+
+</body>
+</html>
